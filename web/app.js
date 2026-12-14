@@ -160,6 +160,7 @@ const paths = {
     '<path d="M4 5h16v14H4zM4 9h16M9 9v10M13 12h4m-4 3h4"/>',
   timeline:
     '<path d="M3 6h18M3 18h18M7 6v12M17 6v12M3 12h18"/><circle cx="12" cy="12" r="2"/>',
+  more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
 };
 function icons(root = document) {
   root.querySelectorAll("[data-icon]").forEach((el) => {
@@ -3375,6 +3376,21 @@ document.addEventListener("click", async (event) => {
       $("#observe-panel").hidden = false;
       panelMode = "observe";
       renderObserve();
+    }
+    if (action === "more-tools") {
+      const menu = $("#rail-more-menu");
+      const btn = $("#rail-more-btn");
+      if (menu) {
+        const opening = menu.hidden;
+        menu.hidden = !opening;
+        if (btn) btn.setAttribute("aria-expanded", String(opening));
+      }
+      return;
+    }
+    const moreMenu = $("#rail-more-menu");
+    if (moreMenu && !moreMenu.hidden) {
+      moreMenu.hidden = true;
+      $("#rail-more-btn")?.setAttribute("aria-expanded", "false");
     }
     if (action === "storyboard") openStoryboardPanel();
     if (action === "episode") openEpisodePanel();

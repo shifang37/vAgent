@@ -29,13 +29,7 @@
           title="项目与会话"
           data-icon="folder"
         ></button>
-        <button
-          class="icon-button"
-          data-action="library"
-          aria-label="创作产物"
-          title="创作产物"
-          data-icon="layers"
-        ></button>
+        <span class="rail-divider" aria-hidden="true"></span>
         <button
           class="icon-button"
           data-action="storyboard"
@@ -45,22 +39,8 @@
         ></button>
         <button
           class="icon-button"
-          data-action="episode"
-          aria-label="分集"
-          title="分集、场记与集级进度"
-          data-icon="episode"
-        ></button>
-        <button
-          class="icon-button"
-          data-action="season"
-          aria-label="季"
-          title="季、多集与成员顺序"
-          data-icon="season"
-        ></button>
-        <button
-          class="icon-button"
           data-action="timeline"
-          aria-label="时间线"
+          aria-label="时间线与成片"
           title="时间线、裁剪、转场与导出"
           data-icon="timeline"
         ></button>
@@ -68,30 +48,42 @@
           class="icon-button"
           data-action="assets"
           aria-label="素材库"
-          title="素材库"
+          title="素材库（参考图）"
           data-icon="image"
         ></button>
+        <span class="rail-divider" aria-hidden="true"></span>
         <button
+          id="rail-more-btn"
           class="icon-button"
-          data-action="usage"
-          aria-label="用量统计"
-          title="用量统计"
-          data-icon="chart"
+          data-action="more-tools"
+          aria-label="更多工具"
+          aria-expanded="false"
+          aria-controls="rail-more-menu"
+          title="更多工具（分集 / 季 / 产物 / 用量 / 观测）"
+          data-icon="more"
         ></button>
-        <button
-          class="icon-button"
-          data-action="search"
-          aria-label="搜索会话"
-          title="搜索会话"
-          data-icon="search"
-        ></button>
-        <button
-          class="icon-button"
-          data-action="observe"
-          aria-label="编排观测"
-          title="上下文、记忆与工具"
-          data-icon="sliders"
-        ></button>
+      </div>
+      <div id="rail-more-menu" class="rail-more-menu" role="menu" hidden>
+        <div class="rail-more-heading">扩展工作流</div>
+        <button class="rail-more-item" role="menuitem" data-action="episode">
+          <span data-icon="episode"></span><span>分集管理</span>
+        </button>
+        <button class="rail-more-item" role="menuitem" data-action="season">
+          <span data-icon="season"></span><span>季与批量</span>
+        </button>
+        <button class="rail-more-item" role="menuitem" data-action="library">
+          <span data-icon="layers"></span><span>创作产物</span>
+        </button>
+        <div class="rail-more-sep"></div>
+        <button class="rail-more-item" role="menuitem" data-action="usage">
+          <span data-icon="chart"></span><span>用量与账单</span>
+        </button>
+        <button class="rail-more-item" role="menuitem" data-action="search">
+          <span data-icon="search"></span><span>搜索会话</span>
+        </button>
+        <button class="rail-more-item" role="menuitem" data-action="observe">
+          <span data-icon="sliders"></span><span>编排观测</span>
+        </button>
       </div>
       <div class="rail-bottom">
         <button
@@ -142,9 +134,20 @@
     <main>
       <header class="topbar">
         <div class="breadcrumb">
-          <span>工作台</span><span class="slash">/</span
+          <span>视频工作台</span><span class="slash">/</span
           ><span id="page-title">新建创作</span>
         </div>
+        <nav class="stage-pills" aria-label="视频制作快捷入口">
+          <button class="stage-pill" data-action="storyboard">
+            <span data-icon="clapper"></span>分镜镜头
+          </button>
+          <button class="stage-pill" data-action="timeline">
+            <span data-icon="timeline"></span>时间线成片
+          </button>
+          <button class="stage-pill" data-action="assets">
+            <span data-icon="image"></span>参考素材
+          </button>
+        </nav>
         <button class="preview-badge" data-action="settings">
           <span class="status-dot"></span
           ><span id="connection-label">正在连接 Agent</span>
@@ -152,13 +155,13 @@
       </header>
       <div id="workspace" class="workspace">
         <section id="welcome" class="welcome">
-          <div class="eyebrow">YOUR STORY, FRAME BY FRAME</div>
+          <div class="eyebrow">AI VIDEO STUDIO · 16:9 本地视频工作台</div>
           <h1>
             <img src="./mark.svg" alt="" />让灵感，成为下一帧<span class="beta"
-              >Agent</span
+              >Video</span
             >
           </h1>
-          <p>从一个想法出发，和你的 AI 创作伙伴一起完成视频方案。</p>
+          <p>从剧本创意到分镜镜头、视频模型生成与本地成片，一站式完成。</p>
         </section>
         <section
           id="conversation"
@@ -207,6 +210,14 @@
                   aria-label="添加文字参考"
                   title="添加文字参考（TXT / Markdown）"
                   data-icon="clip"
+                ></button
+                ><button
+                  type="button"
+                  class="icon-button"
+                  data-action="assets"
+                  aria-label="参考图素材库"
+                  title="打开参考图素材库"
+                  data-icon="image"
                 ></button
                 ><button
                   type="button"
@@ -286,9 +297,9 @@
             </button>
           </div>
           <div class="workflow">
-            <span>一个想法</span><i></i><span>创作方案</span><i></i
-            ><span>镜头脚本</span><i></i
-            ><span id="video-workflow" class="future">视频生成 <small>未启用</small></span>
+            <span>创意剧本</span><i></i><span>分镜镜头</span><i></i
+            ><span id="video-workflow" class="future">视频生成 <small>未启用</small></span><i></i
+            ><span>时间线成片</span>
           </div>
         </section>
       </div>
